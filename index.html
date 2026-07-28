@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marcos Vinicius | Portfólio</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+    
+ 
+</head>
+<body>
+
+    !-navbar
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#" onclick="showSection('home')">X<span style="color: var(--accent-blue);">.</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" onclick="showSection('estudos')">O que estou estudando</a></li>
+                    <li class="nav-item"><a class="nav-link" onclick="showSection('desenvolvimento')">O que gosto de desenvolver</a></li>
+                    <li class="nav-item"><a class="nav-link" onclick="showSection('objetivo')">Objetivo Profissional</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    !-home
+    <section id="home" class="page-section active-section">
+        <div class="container text-center">
+            <img src="image/image.png" alt="" class="profile-img">
+            <h1 class="fw-bold">Marcos Vinicius Guedes Guidotti</h1>
+            <p class="text-secondary mb-4">17 anos | 2º Ano Ensino Médio | EX-ETEC</p>
+            
+            <div class="mb-5">
+                <span class="badge badge-tech">Python Developer - Iniciante</span>
+                <span class="badge badge-tech">Bots para Discord</span>
+                <span class="badge badge-tech">IA Local - Iniciante</span>
+                <span class="badge badge-tech">HTML & CSS</span>
+            </div>
+
+            <p class="contact-label">CONTATO</p>
+            <div class="d-flex justify-content-center gap-3">
+                <a href="https://github.com/poliginisk" target="_blank" class="btn btn-github">
+                    <i class="fab fa-github me-2"></i> GitHub
+                </a>
+                <button onclick="copyDiscord()" class="btn btn-discord" id="btnDiscord">
+                    <i class="fab fa-discord me-2"></i> Discord
+                </button>
+            </div>
+        </div>
+    </section>
+
+    
+    <section id="estudos" class="page-section">
+        <div class="info-box">
+            <h2 class="fw-bold mb-4" style="color: var(--accent-blue);">O que estou estudando</h2>
+            <p>Atualmente focado em aperfeiçoar meus conhecimentos em <strong>Python</strong>, explorando integração de APIs e bibliotecas de IA local como <strong>Ollama</strong>.</p>
+            <p class="text-secondary">Na ETEC, cursava disciplinas de desenvolvimento de sistemas e lógica, aplicando o aprendizado em projetos pessoais de automação.</p>
+            <button class="btn btn-sm btn-outline-secondary mt-3" onclick="showSection('home')">Voltar</button>
+        </div>
+    </section>
+
+    
+    <section id="desenvolvimento" class="page-section">
+        <div class="info-box">
+            <h2 class="fw-bold mb-4" style="color: var(--accent-purple);">O que gosto de desenvolver</h2>
+            <p>Minha principal especialidade é a criação de <strong>Bots para Discord</strong> complexos, focados em utilidade e moderação.</p>
+            <p class="text-secondary">Também tenho grande interesse em interfaces modernas com <strong>HTML/CSS</strong> e na implementação de modelos de <strong>IA Local</strong> para processamento de dados e chatbots inteligentes.</p>
+            <button class="btn btn-sm btn-outline-secondary mt-3" onclick="showSection('home')">Voltar</button>
+        </div>
+    </section>
+
+    
+    <section id="objetivo" class="page-section">
+        <div class="info-box">
+            <h2 class="fw-bold mb-4">Objetivo Profissional</h2>
+            <p>Busco evoluir como <strong>Desenvolvedor de Software</strong>, com foco em tecnologias back-end e inteligência artificial.</p>
+            <p class="text-secondary">Meu objetivo a curto prazo é conquistar uma oportunidade de estágio ou Jovem Aprendiz na área de tecnologia</p>
+            <button class="btn btn-sm btn-outline-secondary mt-3" onclick="showSection('home')">Voltar</button>
+        </div>
+    </section>
+
+    
+    <script>
+        function showSection(sectionId) {
+            // Esconde todas as seções
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(sec => {
+                sec.classList.remove('active-section');
+            });
+
+            // Mostra a seção desejada
+            const target = document.getElementById(sectionId);
+            target.classList.add('active-section');
+
+            // Fecha o menu hamburguer no mobile após clicar
+            const navbarCollapse = document.getElementById('navbarNav');
+            if (navbarCollapse.classList.contains('show')) {
+                navbarCollapse.classList.remove('show');
+            }
+        }
+
+        function copyDiscord() {
+            const user = "poliginisk09";
+            navigator.clipboard.writeText(user).then(() => {
+                const btn = document.getElementById('btnDiscord');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = "Copiado!";
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                }, 2000);
+            });
+        }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
